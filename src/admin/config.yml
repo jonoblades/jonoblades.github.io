@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: YOUR_USERNAME/business-website
+  branch: main
+
+media_folder: src/media
+public_folder: /media
+
+collections:
+  - name: pages
+    label: Pages
+    label_singular: Page
+
+    folder: src/pages
+    create: true
+
+    extension: md
+    format: frontmatter
+
+    slug: "{{slug}}"
+
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+
+      - label: Description
+        name: description
+        widget: text
+        required: false
+
+      - label: Permalink
+        name: permalink
+        widget: string
+        required: false
+
+      - label: Body
+        name: body
+        widget: richtext

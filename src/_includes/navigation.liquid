@@ -1,0 +1,24 @@
+<nav class="main-navigation no-print" aria-label="Main navigation">
+  <ul>
+    <li>
+      <a href="/"{% if page.page_id == 'about' %} aria-current="page"{% endif %}>
+        About me
+      </a>
+    </li>
+    <li>
+      <a href="/writing"{% if page.page_id == 'writing' %} aria-current="page"{% endif %}>
+        Writing
+      </a>
+    </li>
+    <li>
+      <a href="/resume"{% if page.page_id == 'resume' %} aria-current="page"{% endif %}>
+        Résumé
+      </a>
+    </li>
+    <li>
+      <a href="/games"{% if page.page_id == 'games' %} aria-current="page"{% endif %}>
+        Games
+      </a>
+    </li>
+  </ul>
+</nav>
