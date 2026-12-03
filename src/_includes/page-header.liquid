@@ -1,0 +1,19 @@
+<header>
+  <h1>{{ heading | default: title }}</h1>
+
+  <div class="subtitle">
+    <span>{{ subtitle }}</span>
+
+    {% if tags %}
+      <ul class="tags" aria-label="{{ tags_label | default: 'Specialisms' }}">
+        {% for item in tags %}
+          <li>
+            <a href="/tags/{{ item | slugify }}/">{{ item }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  {% include "reading-time.liquid" %}
+</header>

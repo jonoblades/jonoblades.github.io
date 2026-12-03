@@ -1,9 +1,0 @@
-{
-  "compilerOptions": {
-    "paths": {
-      "/scripts/*": ["./src/site/scripts/*"]
-    },
-    "checkJs": true
-  },
-  "include": ["src/site/scripts/**/*.js", "src/site/games/**/*.js"]
-}

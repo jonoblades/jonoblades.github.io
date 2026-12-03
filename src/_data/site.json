@@ -1,0 +1,17 @@
+{
+  "title": "Jonathan Blades",
+  "description": "Software developer, writer and maker based near Glasgow, Scotland.",
+  "url": "https://jonoblades.github.io",
+  "baseurl": "",
+  "dashboard_api_url": "https://jonoblades-site-visits.jonoblades-cloudflare.workers.dev",
+  "locale": "en_GB",
+  "author": {
+    "name": "Jonathan Blades",
+    "url": "https://jonoblades.github.io"
+  },
+  "image": {
+    "path": "/assets/images/og-image.png",
+    "width": 1200,
+    "height": 630
+  }
+}
