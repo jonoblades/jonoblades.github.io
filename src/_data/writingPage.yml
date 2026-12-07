@@ -1,56 +1,31 @@
 title: Writing
 heading: Writing
-description: >-
-  Writing by Jonathan Blades, including children's science fiction,
-  creative projects and occasional notes about technology, accessibility
-  and making things.
-
+description: Writing by Jonathan Blades, including children's science fiction, creative projects and occasional notes about technology, accessibility and making things.
 subtitle: Writing, stories and ideas
 page_id: writing
 og_type: website
 tags_label: Writing interests
-
 tags:
   - Fiction
-  - Technology
   - Creativity
-
 rsslink: /writing/feed.xml
-
 blocks:
-  # --------------------------------------------------
-  # Fiction
-  # --------------------------------------------------
   - type: section
     heading: Fiction
-    content: >-
-      I have recently started writing fiction and am working to improve
-      my craft while exploring different ideas, styles and genres.
-      Rather than limiting the stories to one type of setting, I am
-      gradually connecting them through shared themes and a wider
-      fictional world. Each story contributes in some way to a larger
-      narrative about human connection.
-
+    content: I have recently started writing fiction and am working to improve my craft while exploring different ideas, styles and genres. Rather than limiting the stories to one type of setting, I am gradually connecting them through shared themes and a wider fictional world. Each story contributes in some way to a larger narrative about human connection.
+    category: ''
+    date: ''
+    date_label: ''
     showWriting: true
-
-  # --------------------------------------------------
-  # Fifty Word Stories
-  # --------------------------------------------------
+    quote: null
+    featured: null
   - type: section
     heading: Fifty Word Stories
-
+    content: A collection of [50 words stories](/writing/fifty-words) exploring various themes and ideas within a strict word limit. These are all entries to the monthly [50-word story competition](https://www.scottishbooktrust.com/training-and-opportunities/competitions-and-giveaways/50-word-fiction/) by the [Scottish Book Trust](https://www.scottishbooktrust.com/).
     category: Very Short Stories
     date: 2026-07
     date_label: July 2026 - Present
-
-    content: >-
-      A collection of [50 words stories](/writing/fifty-words)
-      exploring various themes and ideas within a strict word limit.
-      These are all entries to the monthly
-      [50-word story competition](https://www.scottishbooktrust.com/training-and-opportunities/competitions-and-giveaways/50-word-fiction/)
-      by the
-      [Scottish Book Trust](https://www.scottishbooktrust.com/).
-
+    showWriting: false
     quote:
       content: |-
         Each month, we’ll provide a prompt to get you started,
@@ -62,16 +37,11 @@ blocks:
         judged by a panel and the four winning stories will be
         published on our website roughly two weeks after the
         closing date.
-
       attribution: Scottish Book Trust
       attribution_url: https://www.scottishbooktrust.com/training-and-opportunities/competitions-and-giveaways/50-word-fiction/
-
-  # --------------------------------------------------
-  # Not Mine
-  # --------------------------------------------------
+    featured: null
   - type: section
     heading: Not Mine
-
     content: |-
       Sometimes I have a spark of creativity, but lack the attention
       span to write it myself. So I cheat and feed some carefully
@@ -84,24 +54,16 @@ blocks:
       starting point for future creative endeavors. Either way,
       I'm sharing it here for anyone who might find it
       interesting, amusing or even horrifying!
-
+    category: ''
+    date: ''
+    date_label: ''
+    showWriting: false
+    quote: null
     featured:
       title: Waiting in the Quiet Queue
       category: Poem
       date: 2026-09
       date_label: AI written (September 2026)
       url: /writing/waiting-in-the-quiet-queue/
-
-      content: >-
-        [Waiting in the Quiet Queue](/writing/waiting-in-the-quiet-queue/)
-        was written whilst waiting for a bot to transfer me to a
-        member of my bank's chat support team. Having no feedback
-        or indication that anything was happening, and having to
-        occasionally 'do something' to prevent my session timing
-        out, I started prompting AI to generate content based on
-        my situation, which I then proceeded to post into the chat.
-
-      postscript: >-
-        Eventually, after waiting over an hour an a half, and
-        having no response from the human support team, I gave
-        up, logged out and phoned them instead!
+      content: "[Waiting in the Quiet Queue](/writing/waiting-in-the-quiet-queue/) was written whilst waiting for a bot to transfer me to a member of my bank's chat support team. Having no feedback or indication that anything was happening, and having to occasionally 'do something' to prevent my session timing out, I started prompting AI to generate content based on my situation, which I then proceeded to post into the chat."
+      postscript: Eventually, after waiting over an hour an a half, and having no response from the human support team, I gave up, logged out and phoned them instead!
