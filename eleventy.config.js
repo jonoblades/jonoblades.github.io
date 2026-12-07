@@ -11,6 +11,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/games/data/*.json");
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
+  
+  eleventyConfig.addPassthroughCopy("src/admin/config.yml");
 
   // Writing collection
   eleventyConfig.addCollection("writing", collectionApi => {
