@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 async function loadMain() {
   vi.resetModules();
-  const module = await import('../../src/site/scripts/index.js');
+  const module = await import('../../src/scripts/index.js');
   return module.default;
 }
 
@@ -77,7 +77,7 @@ describe('Main entry point', () => {
       .find(([event]) => event === 'load')[1];
     await loadListener();
 
-    expect(register).toHaveBeenCalledWith('/service-worker.js', {
+    expect(register).toHaveBeenCalledWith('/scripts/service-worker.js', {
       updateViaCache: 'none'
     });
     expect(info).toHaveBeenCalledWith(

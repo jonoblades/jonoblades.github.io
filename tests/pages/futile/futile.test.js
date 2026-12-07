@@ -1,15 +1,13 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { Futile } from '../../../src/site/games/futile/futile.js';
-import { AIPlayer } from '../../../src/site/games/futile/ai-player.js';
-import { Deck } from '../../../src/site/games/futile/deck.js';
-import { Player } from '../../../src/site/games/futile/player.js';
+import { Futile } from '../../../src/games/futile/futile.js';
+import { AIPlayer } from '../../../src/games/futile/ai-player.js';
+import { Deck } from '../../../src/games/futile/deck.js';
+import { Player } from '../../../src/games/futile/player.js';
+
+vi.mock('/scripts/BaseClass.js', () => import('../../mocks/BaseClass.js'));
 
 // Plain tile objects with deterministic ids.
 const T = (colour, number, id) => ({ id, colour, number });
-
-// The BaseClass test-double (test/mocks/BaseClass.js, aliased in vitest.config.js)
-// does NOT auto-run the ready callback, so a constructed Futile stays un-started
-// and we can configure players/hands directly.
 
 afterEach(() => {
   vi.useRealTimers();

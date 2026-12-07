@@ -10,6 +10,5 @@ tags:
 excerpt: >
   A concept novel set in both the near future and a dystopian alternate reality, exploring themes of societal collapse, human resilience, and the importance of human connection.
 ---
-<p>
-  <cite>The Gracious Wall</cite> is a concept novel set in both the near future and a dystopian alternate reality, exploring themes of societal collapse, human resilience, and the importance of human connection.
-</p>
+
+<cite>The Gracious Wall</cite> is a concept novel set in both the near future and a dystopian alternate reality, exploring themes of societal collapse, human resilience, and the importance of human connection.

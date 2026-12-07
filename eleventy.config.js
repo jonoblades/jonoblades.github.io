@@ -11,7 +11,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/games/data/*.json");
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
-  
+
   eleventyConfig.addPassthroughCopy("src/admin/config.yml");
 
   // Writing collection
@@ -27,6 +27,70 @@ export default function (eleventyConfig) {
       .getFilteredByGlob("src/fifty-words-content/**/*.{md,html}")
       .sort((a, b) => a.date - b.date);
   });
+
+  // Tags collection
+  eleventyConfig.addCollection("tagList", collectionApi => {
+    const tags = new Set();
+
+    collectionApi.getAll().forEach(item => {
+      const itemTags = item.data.tags || [];
+
+      for (const tag of Array.isArray(itemTags) ? itemTags : [itemTags]) {
+        tags.add(tag);
+      }
+    });
+
+    // Exclude internal collection identifiers
+    tags.delete("all");
+    tags.delete("writing");
+    tags.delete("fifty-words");
+    tags.delete("tagList");
+
+    return [...tags].sort();
+  });
+
+  eleventyConfig.addCollection("tagArchives", collectionApi => {
+    const archives = new Map();
+
+    const excludedTags = new Set([
+      "all",
+      "writing",
+      "fifty-words",
+      "tagList",
+      "tagArchives"
+    ]);
+
+    const documents = collectionApi.getAll();
+
+    for (const document of documents) {
+      const tags = document.data.tags || [];
+
+      for (const tag of Array.isArray(tags) ? tags : [tags]) {
+        if (excludedTags.has(tag)) {
+          continue;
+        }
+
+        if (!archives.has(tag)) {
+          archives.set(tag, []);
+        }
+
+        archives.get(tag).push(document);
+      }
+    }
+
+    const slugify = eleventyConfig.getFilter("slugify");
+
+    return [...archives.entries()]
+      .map(([name, documents]) => ({
+        name,
+        url: `/tags/${slugify(name)}/`,
+        count: documents.length,
+        documents: documents.sort((a, b) => b.date - a.date)
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  });
+
+
 
   eleventyConfig.addFilter("absoluteUrl", (path, base) => {
     return new URL(path, base).href;

@@ -1,40 +1,61 @@
 ---
 layout: default.liquid
+
 parent:
   - link: /tags
     title: Tags
 ---
 
-{% if page.documents and page.documents.size > 0 %}
+{% if archive.documents.size > 0 %}
+
   <ul class="archive-list">
-    {% for document in page.documents %}
+
+    {% for document in archive.documents %}
+
       <li class="archive-list__item">
+
         <section>
+
           <h2>
             <a href="{{ document.url }}">
-              {{ document.title }}
+              {{ document.data.title }}
             </a>
           </h2>
 
           {% if document.date %}
+
             <p class="archive-list__meta">
-              <time datetime="{{ document.date | date_to_xmlschema }}">
+
+              <time datetime="{{ document.date | date: '%Y-%m-%d' }}">
                 {{ document.date | date: "%-d %B %Y" }}
               </time>
+
             </p>
+
           {% endif %}
 
-          {% if document.description %}
-            <p>{{ document.description }}</p>
-          {% elsif document.excerpt %}
+          {% if document.data.description %}
+
+            <p>{{ document.data.description }}</p>
+
+          {% elsif document.data.excerpt %}
+
             <p>
-              {{ document.excerpt | strip_html | normalize_whitespace }}
+              {{ document.data.excerpt | strip_html | normalize_whitespace }}
             </p>
+
           {% endif %}
+
         </section>
+
       </li>
+
     {% endfor %}
+
   </ul>
+
 {% else %}
+
   <p>There are no items with this tag.</p>
+
 {% endif %}

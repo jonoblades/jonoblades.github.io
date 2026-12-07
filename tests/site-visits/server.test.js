@@ -1,5 +1,7 @@
+// @vitest-environment node
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import worker, { Dashboard } from '../../src/server/server.js';
+import worker, { Dashboard } from '../../server/server.js';
 
 const pollIntervalMilliseconds = 15 * 60 * 1000;
 
