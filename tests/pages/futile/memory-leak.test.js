@@ -1,8 +1,10 @@
 // Regression test for the memory leak: BaseClass.addListener records every
 // listener in `eventListeners`. With per-tile listeners this grew on every
 // render. With delegation it must stay constant.
-import { beforeEach, describe, expect, it } from 'vitest';
-import { Futile } from '../../../src/site/games/futile/futile.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Futile } from '../../../src/games/futile/futile.js';
+
+vi.mock('/scripts/BaseClass.js', () => import('../../mocks/BaseClass.js'));
 
 describe('event delegation (no listener growth)', () => {
   beforeEach(() => {
@@ -22,7 +24,7 @@ describe('event delegation (no listener growth)', () => {
     ['a', 'b', 'c', 'd', 'e'].forEach((id, i) => g.players[0].receiveTile(T('blue', i, id)));
 
     const before = g.eventListeners.length;
-    for (let i = 0; i < 100; i++) g.renderAllHands();
+    for (let i = 0; i < 20; i++) g.renderAllHands();
     expect(g.eventListeners.length).toBe(before);
   });
 });

@@ -1,8 +1,10 @@
+// @vitest-environment node
+
 import { describe, expect, it, vi } from 'vitest';
 import {
   createDashboardService,
   dashboardReports
-} from '../../src/server/dashboard-service.js';
+} from '../../server/dashboard-service.js';
 
 function successfulResponse(url) {
   return new Response(JSON.stringify({

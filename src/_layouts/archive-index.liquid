@@ -3,18 +3,26 @@ layout: default.liquid
 showReadTime: false
 ---
 
-{% if page.archives.size > 0 %}
-  <ul class="tag-list tags">
-    {% for archive in page.archives %}
-      <li>
-        <a class="tag" href="{{ archive.url }}">{{ archive.name }}</a>
+{% if collections.tagArchives.size > 0 %}
 
-        <span>
-          ({{ archive.count }})
-        </span>
+  <ul class="tag-list tags">
+
+    {% for archive in collections.tagArchives %}
+
+      <li>
+        <a class="tag" href="{{ archive.url }}">
+          {{ archive.name }}
+        </a>
+
+        <span>({{ archive.count }})</span>
       </li>
+
     {% endfor %}
+
   </ul>
+
 {% else %}
+
   <p>No tags have been added yet.</p>
+
 {% endif %}

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 async function loadResume() {
   vi.resetModules();
-  await import('../../../src/site/resume/resume.js');
+  await import('../../../src/resume/resume.js');
 }
 
 function initializePage(path) {

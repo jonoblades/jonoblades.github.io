@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const cacheName = 'jonoblades-v2';
@@ -30,7 +32,7 @@ async function loadWorker(hostname = 'example.test') {
   };
   vi.stubGlobal('self', serviceWorker);
   vi.stubGlobal('caches', caches);
-  const module = await import('../../src/site/service-worker.js');
+  const module = await import('../../src/scripts/service-worker.js');
   return { cache, caches, listeners, serviceWorker, module };
 }
 

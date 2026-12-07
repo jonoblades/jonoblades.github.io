@@ -7,16 +7,82 @@ media_folder: src/assets
 public_folder: /assets
 
 collections:
-  - name: pages
-    label: Pages
-    label_singular: Page
 
-    folder: src/pages
+  # Writing
+  - name: writing
+    label: Writing
+    label_singular: Article
+    folder: src/writing-content
     create: true
-
     extension: md
     format: frontmatter
+    slug: "{{slug}}"
 
+    fields:
+      - label: Title
+        name: title
+        widget: string
+
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+
+      - label: Last Modified
+        name: last_modified_at
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        required: false
+
+      - label: Category
+        name: category
+        widget: string
+        required: false
+
+      - label: Categories
+        name: categories
+        widget: list
+        required: false
+        field:
+          label: Category
+          name: category
+          widget: string
+
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        field:
+          label: Tag
+          name: tag
+          widget: string
+
+      - label: Description
+        name: description
+        widget: text
+        required: false
+
+      - label: Excerpt
+        name: excerpt
+        widget: text
+        required: false
+
+      - label: Content
+        name: body
+        widget: richtext
+
+  # Fifty Word Stories
+  - name: fifty-words
+    label: Fifty Word Stories
+    label_singular: Story
+    folder: src/fifty-words-content
+    create: true
+    extension: md
+    format: frontmatter
     slug: "{{slug}}"
 
     fields:
@@ -25,16 +91,72 @@ collections:
         widget: string
         required: true
 
-      - label: Description
-        name: description
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+
+      - label: Last Modified
+        name: last_modified_at
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        required: false
+
+      - label: Word Count
+        name: word_count
+        widget: number
+        value_type: int
+        min: 1
+        max: 50
+
+      - label: Categories
+        name: categories
+        widget: list
+        required: false
+        field:
+          label: Category
+          name: category
+          widget: string
+
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        field:
+          label: Tag
+          name: tag
+          widget: string
+
+      - label: Excerpt
+        name: excerpt
         widget: text
         required: false
 
-      - label: Permalink
-        name: permalink
-        widget: string
-        required: false
-
-      - label: Body
+      - label: Story
         name: body
         widget: richtext
+
+  # Individual pages
+  - name: pages
+    label: Pages
+    files:
+      - name: writing-index
+        label: Writing Index
+        file: src/writing/index.html
+
+        fields:
+          - label: Title
+            name: title
+            widget: string
+
+          - label: Description
+            name: description
+            widget: text
+
+          - label: Content
+            name: body
+            widget: code

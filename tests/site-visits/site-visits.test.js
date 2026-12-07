@@ -89,7 +89,7 @@ describe('site visits dashboard', () => {
   });
 
   it('loads one snapshot and renders the fixed dashboard reports', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     document.querySelector('#ThemeToggle').dispatchEvent(new Event('change'));
     socket.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(dashboard) }));
 
@@ -145,7 +145,7 @@ describe('site visits dashboard', () => {
       updatedAt: '2026-10-04T10:00:00.000Z',
       range: { start: '2026-09-05', end: '2026-10-04' }
     };
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', {
       data: JSON.stringify({
         ...dashboard,
@@ -168,7 +168,7 @@ describe('site visits dashboard', () => {
   });
 
   it('renders the GoatCounter total and daily stats response format', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', {
       data: JSON.stringify({
         ...dashboard,
@@ -188,7 +188,7 @@ describe('site visits dashboard', () => {
 
   it('restores saved data and retains it while disconnected with delayed reconnects', async () => {
     localStorage.setItem('site-visits:https://dashboard.example.test', JSON.stringify(dashboard));
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     expect(document.querySelector('#visit-total').textContent).toBe('5');
     const previous = socket;
     previous.dispatchEvent(new Event('close'));
@@ -199,7 +199,7 @@ describe('site visits dashboard', () => {
   });
 
   it('uses automatic heartbeats and cancels reconnects when the page leaves', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new Event('open'));
     await vi.advanceTimersByTimeAsync(60000);
     expect(socket.send).toHaveBeenCalledWith('ping');
@@ -214,7 +214,7 @@ describe('site visits dashboard', () => {
   });
 
   it('shows an honest unavailable state on initial upstream failure', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', { data: '{"error":"GoatCounter unavailable"}' }));
     expect(document.querySelector('#dashboard-status').textContent).toBe('GoatCounter unavailable');
     expect(document.querySelector('#visit-total').textContent).not.toBe('0');
@@ -223,7 +223,7 @@ describe('site visits dashboard', () => {
 
   it('shows chart and report unavailable states when those resources are missing', async () => {
     globalThis.Chart = undefined;
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', {
       data: JSON.stringify({
         ...dashboard,
@@ -239,7 +239,7 @@ describe('site visits dashboard', () => {
   });
 
   it('handles malformed updates, socket errors, and reconnects after bfcache restoration', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', { data: '{invalid json' }));
     expect(document.querySelector('#dashboard-status').textContent).toBe('Unable to read dashboard update.');
 
@@ -260,7 +260,7 @@ describe('site visits dashboard', () => {
   });
 
   it('closes the socket when a heartbeat is not answered', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new Event('open'));
     await vi.advanceTimersByTimeAsync(60000);
     await vi.advanceTimersByTimeAsync(30000);
@@ -274,7 +274,7 @@ describe('site visits dashboard', () => {
       borderTopColor: '',
       outlineColor: ''
     }));
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new MessageEvent('message', {
       data: JSON.stringify({
         ...dashboard,
@@ -315,7 +315,7 @@ describe('site visits dashboard', () => {
 
   it('ignores incomplete updates and keeps rendered data when local storage fails', async () => {
     localStorage.setItem('site-visits:https://dashboard.example.test', '{invalid');
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     expect(document.querySelector('#dashboard-status').textContent).toBe('Connecting to dashboard...');
 
     const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -338,20 +338,20 @@ describe('site visits dashboard', () => {
       dispatchEvent: realWindow.dispatchEvent.bind(realWindow)
     });
     document.querySelector('script[data-dashboard-api]').remove();
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     expect(document.querySelector('#dashboard-status').textContent).toBe('Dashboard API is not configured.');
     expect(socket).toBeUndefined();
 
     window.dispatchEvent(new Event('pagehide'));
     vi.resetModules();
     document.body.innerHTML = pageMarkup().replace('https://dashboard.example.test', 'http://dashboard.example.test');
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     expect(document.querySelector('#dashboard-status').textContent).toBe('Dashboard unavailable. Retrying connection.');
     expect(socket).toBeUndefined();
   });
 
   it('does not send heartbeats on a socket that is no longer open', async () => {
-    await import('../../src/site/site-visits/site-visits.js');
+    await import('../../src/site-visits/site-visits.js');
     socket.dispatchEvent(new Event('open'));
     socket.readyState = 3;
     await vi.advanceTimersByTimeAsync(60000);

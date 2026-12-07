@@ -1,0 +1,14 @@
+---
+layout: archive.liquid
+
+pagination:
+  data: collections.tagArchives
+  size: 1
+  alias: archive
+
+permalink: "/tags/{{ archive.name | slugify }}/index.html"
+
+eleventyComputed:
+  title: "{{ archive.name }}"
+  heading: "{{ archive.name }}"
+---

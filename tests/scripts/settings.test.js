@@ -19,7 +19,7 @@ const defaultSettings = {
 
 async function loadSettingsService() {
   vi.resetModules();
-  const module = await import('../../src/site/scripts/Settings.js');
+  const module = await import('../../src/scripts/Settings.js');
   return module.default;
 }
 

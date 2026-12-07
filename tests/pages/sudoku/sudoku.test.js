@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('/scripts/BaseClass.js', () => import('../../mocks/BaseClass.js'));
+
 const puzzle = {
   id: 7,
   difficulty: 'Easy',
@@ -29,7 +31,7 @@ const puzzle = {
 
 async function loadSudoku() {
   vi.resetModules();
-  const { Sudoku } = await import('../../../src/site/games/sudoku/sudoku.js');
+  const { Sudoku } = await import('../../../src/games/sudoku/sudoku.js');
   const game = new Sudoku();
   return () => game._ready();
 }
