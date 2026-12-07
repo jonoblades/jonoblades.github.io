@@ -6,84 +6,211 @@ backend:
 media_folder: src/assets
 public_folder: /assets
 
-collections:
-  
-  - name: site-pages
-    label: Site Pages
+collections:  
+  - name: pages
+    label: Pages
 
     files:
-      - name: writing
-        label: Writing
+      - name: writing-index
+        label: Writing Index
         file: src/_data/writingPage.yml
 
         fields:
+          # ==========================================
+          # Page metadata
+          # ==========================================
+
           - label: Title
             name: title
             widget: string
+            required: true
 
           - label: Heading
             name: heading
             widget: string
+            required: true
 
           - label: Description
             name: description
             widget: text
+            required: true
 
           - label: Subtitle
             name: subtitle
             widget: string
+            required: false
+
+          - label: Page ID
+            name: page_id
+            widget: hidden
+            default: writing
+
+          - label: Open Graph Type
+            name: og_type
+            widget: hidden
+            default: website
+
+          - label: Tags Label
+            name: tags_label
+            widget: string
+            required: false
 
           - label: Tags
             name: tags
             widget: list
+            required: false
             field:
               label: Tag
               name: tag
               widget: string
 
+          - label: RSS Feed
+            name: rsslink
+            widget: string
+            required: false
+
+          # ==========================================
+          # Page sections
+          # ==========================================
+
           - label: Page Sections
             name: blocks
             widget: list
-            types:
+            required: true
+            summary: "{{fields.heading}}"
 
-              - name: section
-                label: Section
+            fields:
+              # --------------------------------------
+              # Section heading
+              # --------------------------------------
+
+              - label: Type
+                name: type
+                widget: hidden
+                default: section
+
+              - label: Heading
+                name: heading
+                widget: string
+                required: true
+
+              # --------------------------------------
+              # Section content
+              # --------------------------------------
+
+              - label: Content
+                name: content
+                widget: richtext
+                required: false
+
+              # --------------------------------------
+              # Section metadata
+              # --------------------------------------
+
+              - label: Category
+                name: category
+                widget: string
+                required: false
+
+              - label: Date
+                name: date
+                widget: string
+                required: false
+                hint: "Use YYYY-MM, for example 2026-07."
+
+              - label: Date Label
+                name: date_label
+                widget: string
+                required: false
+                hint: "For example: July 2026 - Present"
+
+              # --------------------------------------
+              # Dynamic writing collection
+              # --------------------------------------
+
+              - label: Show Writing Collection
+                name: showWriting
+                widget: boolean
+                default: false
+                required: false
+                hint: >
+                  Automatically display entries from the
+                  Writing collection beneath this section.
+
+              # --------------------------------------
+              # Optional quotation
+              # --------------------------------------
+
+              - label: Quotation
+                name: quote
                 widget: object
+                required: false
+                collapsed: true
 
                 fields:
-                  - label: Heading
-                    name: heading
+                  - label: Quotation Text
+                    name: content
+                    widget: text
+                    required: true
+                    hint: >
+                      Separate paragraphs with a blank line.
+
+                  - label: Attribution
+                    name: attribution
                     widget: string
+                    required: true
+
+                  - label: Attribution URL
+                    name: attribution_url
+                    widget: string
+                    required: false
+
+              # --------------------------------------
+              # Optional featured content
+              # --------------------------------------
+
+              - label: Featured Content
+                name: featured
+                widget: object
+                required: false
+                collapsed: true
+
+                fields:
+                  - label: Title
+                    name: title
+                    widget: string
+                    required: true
+
+                  - label: Category
+                    name: category
+                    widget: string
+                    required: false
+
+                  - label: Date
+                    name: date
+                    widget: string
+                    required: false
+                    hint: "Use YYYY-MM."
+
+                  - label: Date Label
+                    name: date_label
+                    widget: string
+                    required: false
+
+                  - label: URL
+                    name: url
+                    widget: string
+                    required: false
 
                   - label: Content
                     name: content
                     widget: richtext
                     required: false
 
-                  - label: Show Writing Collection
-                    name: showWriting
-                    widget: boolean
-                    default: false
+                  - label: Postscript
+                    name: postscript
+                    widget: richtext
                     required: false
-
-                  - label: Quotation
-                    name: quote
-                    widget: object
-                    required: false
-
-                    fields:
-                      - label: Quotation Text
-                        name: content
-                        widget: text
-
-                      - label: Attribution
-                        name: attribution
-                        widget: string
-
-                      - label: Attribution URL
-                        name: attribution_url
-                        widget: string
-                        required: false
 
   # Writing
   - name: writing
