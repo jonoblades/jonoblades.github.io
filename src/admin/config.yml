@@ -3,6 +3,8 @@ backend:
   repo: jonoblades/jonoblades.github.io
   branch: main
 
+publish_mode: editorial_workflow
+
 media_folder: src/assets
 public_folder: /assets
 
