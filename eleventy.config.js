@@ -1,4 +1,21 @@
-export default function (eleventyConfig) {
+import { load } from "js-yaml";
+import markdownIt from "markdown-it";
+
+export default function (eleventyConfig) {  
+
+  eleventyConfig.addDataExtension("yml,yaml", contents => {
+    return load(contents);
+  });
+  
+  const markdown = markdownIt({
+    html: false,
+    breaks: false,
+    linkify: true
+  });
+
+  eleventyConfig.addFilter("renderMarkdown", content => {
+    return markdown.render(content || "");
+  });
 
   // Static assets
   eleventyConfig.addPassthroughCopy("src/offline.html");
