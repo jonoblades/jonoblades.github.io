@@ -1,0 +1,130 @@
+---
+layout: page.liquid
+permalink: /writing/index.html
+page_id: writing
+og_type: website
+showReadTime: false
+
+eleventyComputed:
+  title: "{{ writingPage.title }}"
+  heading: "{{ writingPage.heading }}"
+  description: "{{ writingPage.description }}"
+  subtitle: "{{ writingPage.subtitle }}"
+  tags: "{{ writingPage.tags }}"
+  tags_label: Writing interests
+  rsslink: /writing/feed.xml
+---
+
+{% for block in writingPage.blocks %}
+
+  {% if block.type == "section" %}
+
+    <section>
+
+      <h2>{{ block.heading }}</h2>
+      {% if block.category or block.date %}
+
+      <div class="item-details">
+
+        {% if block.category %}
+          <span class="item-primary">
+            {{ block.category }}
+          </span>
+        {% endif %}
+
+        {% if block.date %}
+          <span class="item-secondary">
+            <time datetime="{{ block.date }}">
+              {{ block.date_label }}
+            </time>
+          </span>
+        {% endif %}
+
+      </div>
+
+    {% endif %}
+
+      {{ block.content | renderMarkdown }}
+
+      {% if block.showWriting %}
+
+        {% for story in collections.writing reversed %}
+
+          <article>
+            <h3>{{ story.data.title }}</h3>
+
+            <div class="item-details">
+              <span class="item-primary">
+                {{ story.data.category }}
+              </span>
+
+              <span class="item-secondary">
+                <time datetime="{{ story.date | date: '%Y-%m' }}">
+                  {{ story.date | date: '%B %Y' }}
+                </time>
+              </span>
+            </div>
+
+            {{ story.templateContent }}
+
+          </article>
+
+        {% endfor %}
+
+      {% endif %}
+
+      {% if block.quote %}
+
+        <blockquote>
+
+          {{ block.quote.content | renderMarkdown }}
+
+          <cite>
+            <a href="{{ block.quote.attribution_url }}">
+              {{ block.quote.attribution }}
+            </a>
+          </cite>
+
+        </blockquote>
+
+      {% endif %}
+
+      {% if block.featured %}
+
+        <article>
+
+          <h3>{{ block.featured.title }}</h3>
+
+          <div class="item-details">
+
+            <span class="item-primary">
+              {{ block.featured.category }}
+            </span>
+
+            <span class="item-secondary">
+              <time datetime="{{ block.featured.date }}">
+                {{ block.featured.date_label }}
+              </time>
+            </span>
+
+          </div>
+
+          {{ block.featured.content | renderMarkdown }}
+
+          {% if block.featured.postscript %}
+
+            <aside class="postscript">
+              {{ block.featured.postscript | renderMarkdown }}
+            </aside>
+
+          {% endif %}
+
+        </article>
+
+      {% endif %}
+
+    </section>
+
+  {% endif %}
+
+{% endfor %}

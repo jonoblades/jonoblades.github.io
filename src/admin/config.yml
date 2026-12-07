@@ -7,6 +7,83 @@ media_folder: src/assets
 public_folder: /assets
 
 collections:
+  
+  - name: site-pages
+    label: Site Pages
+
+    files:
+      - name: writing
+        label: Writing
+        file: src/_data/writingPage.yml
+
+        fields:
+          - label: Title
+            name: title
+            widget: string
+
+          - label: Heading
+            name: heading
+            widget: string
+
+          - label: Description
+            name: description
+            widget: text
+
+          - label: Subtitle
+            name: subtitle
+            widget: string
+
+          - label: Tags
+            name: tags
+            widget: list
+            field:
+              label: Tag
+              name: tag
+              widget: string
+
+          - label: Page Sections
+            name: blocks
+            widget: list
+            types:
+
+              - name: section
+                label: Section
+                widget: object
+
+                fields:
+                  - label: Heading
+                    name: heading
+                    widget: string
+
+                  - label: Content
+                    name: content
+                    widget: richtext
+                    required: false
+
+                  - label: Show Writing Collection
+                    name: showWriting
+                    widget: boolean
+                    default: false
+                    required: false
+
+                  - label: Quotation
+                    name: quote
+                    widget: object
+                    required: false
+
+                    fields:
+                      - label: Quotation Text
+                        name: content
+                        widget: text
+
+                      - label: Attribution
+                        name: attribution
+                        widget: string
+
+                      - label: Attribution URL
+                        name: attribution_url
+                        widget: string
+                        required: false
 
   # Writing
   - name: writing
@@ -139,24 +216,3 @@ collections:
       - label: Story
         name: body
         widget: richtext
-
-  # Individual pages
-  - name: pages
-    label: Pages
-    files:
-      - name: writing-index
-        label: Writing Index
-        file: src/writing/index.html
-
-        fields:
-          - label: Title
-            name: title
-            widget: string
-
-          - label: Description
-            name: description
-            widget: text
-
-          - label: Content
-            name: body
-            widget: code
