@@ -1,10 +1,10 @@
 backend:
   name: github
-  repo: YOUR_USERNAME/business-website
+  repo: jonoblades/jonoblades.github.io
   branch: main
 
-media_folder: src/media
-public_folder: /media
+media_folder: src/assets
+public_folder: /assets
 
 collections:
   - name: pages
