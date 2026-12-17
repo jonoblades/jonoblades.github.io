@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 backend:
   name: github
   repo: jonoblades/jonoblades.github.io
@@ -10,6 +11,10 @@ app_title: Jonathan Blades
 site_url: https://jonoblades.github.io/
 display_url: jonoblades.github.io
 logout_redirect_url: https://jonoblades.github.io/admin
+collections:
+logo:
+  src: /assets/icons/favicon-512x512.png
+  show_in_header: true
 collections:
   - name: pages
     label: Pages
@@ -223,7 +228,7 @@ collections:
                 default: false
                 required: false
       - name: writing-index
-        label: Writing Index
+        label: Writing
         file: src/_data/writingPage.yml
         fields:
           - label: Title
