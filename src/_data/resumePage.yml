@@ -1,0 +1,137 @@
+title: Résumé | Jonathan Blades
+heading: Résumé
+description: Jonathan Blades is a senior front-end engineer specialising in Angular, TypeScript, UX, accessibility and enterprise web applications.
+subtitle: Senior Front-End Engineer
+page_id: resume
+og_type: website
+tags_label: Specialisms
+tags:
+  - Angular
+  - UX
+  - Accessibility
+blocks:
+  - type: section
+    heading: Profile
+    content: |-
+      Senior front-end engineer and UX practitioner with over a decade of commercial software development experience, specialising in Angular, TypeScript, accessibility and complex enterprise applications.
+
+      I currently help design and deliver a large-scale asset-management platform supporting Scotland’s transport infrastructure. My work spans front-end architecture, accessible interaction design, automated testing, CI/CD, stakeholder collaboration and developer mentoring.
+
+      Before moving into software engineering, I worked in enterprise infrastructure and systems administration. That background gives me a broad understanding of the environments in which web applications are built, deployed and supported.
+
+  - type: section
+    heading: Skills
+    skills:
+      - label: Front-end
+        content: Angular, TypeScript, JavaScript, HTML, CSS, SCSS, RxJS
+      - label: UX & Accessibility
+        content: UX design, WCAG accessibility, user-centred design, responsive design
+      - label: Testing
+        content: Vitest, Jest, Cypress
+      - label: Cloud & DevOps
+        content: Azure, Azure DevOps, CI/CD, Docker, AWS, Git
+      - label: Leadership
+        content: Technical leadership, mentoring, line management, agile methodologies, stakeholder management
+
+  - type: section
+    heading: Experience
+    entries:
+      - title: Senior Front-End Engineer
+        context: IBI Group, acquired by Arcadis in 2022
+        start_date: "2015-11"
+        start_date_label: November 2015
+        end_date_label: Present
+        content: |-
+          Lead front-end engineering and UX work on an enterprise asset-management system used by approximately 600 people to support critical transport infrastructure across Scotland.
+
+          - Design and deliver complex, user-centred workflows using Angular, TypeScript and modern front-end development practices.
+          - Establish and promote front-end standards through reusable components, shared implementation patterns, automated testing, architecture decisions and code review.
+          - Improved application accessibility by embedding WCAG-informed practices into feature design, implementation, code review and testing.
+          - Have improved Azure DevOps build and deployment processes, reducing the time required to build and release application changes.
+          - Translate complex operational requirements into accessible interfaces in collaboration with stakeholders, subject-matter experts and end users.
+          - Line manage one developer and have mentored another, providing technical guidance, delivery support and professional development.
+
+      - title: IT Administrator
+        context: IBI Group
+        start_date: "2011-06"
+        start_date_label: June 2011
+        end_date: "2015-11"
+        end_date_label: November 2015
+        content: |-
+          - Managed IT infrastructure and end-user support across a dozen UK and European offices.
+          - Administered servers, networks, user accounts and business-critical systems including file servers, DNS and domain controllers, and backup solutions.
+          - Collaborated with stakeholders to improve service reliability and operational processes.
+
+      - title: Field Support Engineer
+        context: Experisys IT
+        start_date: "2008-09"
+        start_date_label: September 2008
+        end_date: "2011-05"
+        end_date_label: May 2011
+        content: |-
+          - Provided on-site technical support and infrastructure services within customer environments across central Scotland.
+          - Diagnosed hardware, software and network issues while maintaining clear communication with users and client stakeholders.
+
+  - type: section
+    heading: Selected Work
+    highlighted: true
+    hide_in_cv: true
+    entries:
+      - title: Transport Asset-Management Platform
+        context: Professional project
+        content: |-
+          An enterprise application used by approximately 600 people to support the management of critical transport infrastructure across Scotland.
+
+          Lead front-end engineering and UX work across complex operational workflows, translating specialist requirements into accessible and maintainable Angular interfaces.
+
+          **Technologies and practices:** Angular, TypeScript, UX design, accessibility, automated testing, code review and developer mentoring.
+
+      - title: Reusable Angular Components and Testing Strategy
+        context: Professional engineering initiative
+        content: |-
+          Identified repeated implementation patterns across complex application workflows and developed reusable Angular components and shared conventions to address them.
+
+          The approach reduced duplicated code, improved consistency and made common behaviour easier to test and maintain. Supporting test utilities and expanded automated coverage increased confidence in subsequent application changes.
+
+          The shared patterns are now used across multiple application areas and form the default approach for new workflow development.
+
+          **Technologies and practices:** Angular, TypeScript, component architecture, automated testing, accessibility and technical leadership.
+
+      - title: scan-compromised
+        url: https://github.com/jonoblades/scan-compromised
+        context: Personal open-source project
+        content: |-
+          A self-contained, CI-friendly npm command-line tool for identifying packages associated with known supply-chain compromises.
+
+          Built and maintain the project independently, including its Node.js implementation, dependency-security logic, documentation, release automation and automated threat-data updates.
+
+          **Technologies and practices:** Node.js, npm tooling, CI integration, security-advisory data, documentation and release automation.
+
+  - type: section
+    heading: Professional Development
+    entries:
+      - title: Accessibility Development Learning Path
+        context: Deque University
+        date: "2026-06-26"
+        date_label: 26 June 2026
+        hide_content_in_cv: true
+        content: Completed Deque University's assigned development learning path, earning 18.5 IAAP Education Credits (ECs).
+
+  - type: section
+    heading: Education
+    entries:
+      - title: Bachelor of Science in Computer and Electronic Systems
+        context: The University of Strathclyde, Glasgow
+        start_date: "2000-09"
+        start_date_label: September 2000
+        end_date: "2003-06"
+        end_date_label: June 2003
+
+  - type: section
+    heading: Achievements
+    entries:
+      - title: Developer Challenge Winner
+        context: npower
+        date: "2013"
+        date_label: "2013"
+        content: Won first place in the national npower Developer Challenge and received a £10,000 award for an innovative app that helped customers forecast energy prices for a new home. The project led directly to my move from infrastructure into professional software development.

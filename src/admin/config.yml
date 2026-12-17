@@ -1,62 +1,51 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 backend:
   name: github
   repo: jonoblades/jonoblades.github.io
   branch: main
-
 publish_mode: editorial_workflow
-
 media_folder: src/assets
 public_folder: /assets
-
-collections:  
+app_title: Jonathan Blades
+site_url: https://jonoblades.github.io/
+display_url: jonoblades.github.io
+logout_redirect_url: https://jonoblades.github.io/admin
+collections:
   - name: pages
     label: Pages
-
     files:
-      - name: writing-index
-        label: Writing Index
-        file: src/_data/writingPage.yml
-
+      - name: home-page
+        label: Home Page
+        file: src/_data/homePage.yml
         fields:
-          # ==========================================
-          # Page metadata
-          # ==========================================
-
+          - label: Page ID
+            name: page_id
+            widget: hidden
+            default: about
+          - label: Open Graph Type
+            name: og_type
+            widget: hidden
+            default: profile
           - label: Title
             name: title
             widget: string
             required: true
-
           - label: Heading
             name: heading
             widget: string
             required: true
-
           - label: Description
             name: description
             widget: text
             required: true
-
           - label: Subtitle
             name: subtitle
             widget: string
             required: false
-
-          - label: Page ID
-            name: page_id
-            widget: hidden
-            default: writing
-
-          - label: Open Graph Type
-            name: og_type
-            widget: hidden
-            default: website
-
           - label: Tags Label
             name: tags_label
             widget: string
             required: false
-
           - label: Tags
             name: tags
             widget: list
@@ -65,156 +54,312 @@ collections:
               label: Tag
               name: tag
               widget: string
-
-          - label: RSS Feed
-            name: rsslink
-            widget: string
-            required: false
-
-          # ==========================================
-          # Page sections
-          # ==========================================
-
           - label: Page Sections
             name: blocks
             widget: list
             required: true
             summary: "{{fields.heading}}"
-
             fields:
-              # --------------------------------------
-              # Section heading
-              # --------------------------------------
-
               - label: Type
                 name: type
                 widget: hidden
                 default: section
-
               - label: Heading
                 name: heading
                 widget: string
                 required: true
-
-              # --------------------------------------
-              # Section content
-              # --------------------------------------
-
               - label: Content
                 name: content
                 widget: richtext
                 required: false
-
-              # --------------------------------------
-              # Section metadata
-              # --------------------------------------
-
-              - label: Category
-                name: category
-                widget: string
+              - label: Entries
+                name: entries
+                widget: list
                 required: false
-
-              - label: Date
-                name: date
-                widget: string
-                required: false
-                hint: "Use YYYY-MM, for example 2026-07."
-
-              - label: Date Label
-                name: date_label
-                widget: string
-                required: false
-                hint: "For example: July 2026 - Present"
-
-              # --------------------------------------
-              # Dynamic writing collection
-              # --------------------------------------
-
-              - label: Show Writing Collection
-                name: showWriting
-                widget: boolean
-                default: false
-                required: false
-                hint: >
-                  Automatically display entries from the
-                  Writing collection beneath this section.
-
-              # --------------------------------------
-              # Optional quotation
-              # --------------------------------------
-
-              - label: Quotation
-                name: quote
-                widget: object
-                required: false
-                collapsed: true
-
-                fields:
-                  - label: Quotation Text
-                    name: content
-                    widget: text
-                    required: true
-                    hint: >
-                      Separate paragraphs with a blank line.
-
-                  - label: Attribution
-                    name: attribution
-                    widget: string
-                    required: true
-
-                  - label: Attribution URL
-                    name: attribution_url
-                    widget: string
-                    required: false
-
-              # --------------------------------------
-              # Optional featured content
-              # --------------------------------------
-
-              - label: Featured Content
-                name: featured
-                widget: object
-                required: false
-                collapsed: true
-
                 fields:
                   - label: Title
                     name: title
                     widget: string
                     required: true
-
-                  - label: Category
-                    name: category
-                    widget: string
-                    required: false
-
-                  - label: Date
-                    name: date
-                    widget: string
-                    required: false
-                    hint: "Use YYYY-MM."
-
-                  - label: Date Label
-                    name: date_label
-                    widget: string
-                    required: false
-
                   - label: URL
                     name: url
                     widget: string
                     required: false
-
                   - label: Content
                     name: content
                     widget: richtext
                     required: false
-
+      - name: resume-page
+        label: Résumé
+        file: src/_data/resumePage.yml
+        fields:
+          - label: Page ID
+            name: page_id
+            widget: hidden
+            default: resume
+          - label: Open Graph Type
+            name: og_type
+            widget: hidden
+            default: website
+          - label: Title
+            name: title
+            widget: string
+            required: true
+          - label: Heading
+            name: heading
+            widget: string
+            required: true
+          - label: Description
+            name: description
+            widget: text
+            required: true
+          - label: Subtitle
+            name: subtitle
+            widget: string
+            required: false
+          - label: Tags Label
+            name: tags_label
+            widget: string
+            required: false
+          - label: Tags
+            name: tags
+            widget: list
+            required: false
+            field:
+              label: Tag
+              name: tag
+              widget: string
+          - label: Page Sections
+            name: blocks
+            widget: list
+            required: true
+            summary: "{{fields.heading}}"
+            fields:
+              - label: Type
+                name: type
+                widget: hidden
+                default: section
+              - label: Heading
+                name: heading
+                widget: string
+                required: true
+              - label: Content
+                name: content
+                widget: richtext
+                required: false
+              - label: Skill Groups
+                name: skills
+                widget: list
+                required: false
+                fields:
+                  - label: Area
+                    name: label
+                    widget: string
+                    required: true
+                  - label: Skills
+                    name: content
+                    widget: text
+                    required: true
+              - label: Entries
+                name: entries
+                widget: list
+                required: false
+                fields:
+                  - label: Title
+                    name: title
+                    widget: string
+                    required: true
+                  - label: URL
+                    name: url
+                    widget: string
+                    required: false
+                  - label: Context
+                    name: context
+                    widget: string
+                    required: false
+                  - label: Date
+                    name: date
+                    widget: string
+                    required: false
+                  - label: Date Label
+                    name: date_label
+                    widget: string
+                    required: false
+                  - label: Start Date
+                    name: start_date
+                    widget: string
+                    required: false
+                    hint: Use YYYY-MM or YYYY.
+                  - label: Start Date Label
+                    name: start_date_label
+                    widget: string
+                    required: false
+                  - label: End Date
+                    name: end_date
+                    widget: string
+                    required: false
+                    hint: Use YYYY-MM or YYYY.
+                  - label: End Date Label
+                    name: end_date_label
+                    widget: string
+                    required: false
+                  - label: Content
+                    name: content
+                    widget: richtext
+                    required: false
+                  - label: Hide Content in CV Mode
+                    name: hide_content_in_cv
+                    widget: boolean
+                    default: false
+                    required: false
+              - label: Highlighted
+                name: highlighted
+                widget: boolean
+                default: false
+                required: false
+              - label: Hide in CV Mode
+                name: hide_in_cv
+                widget: boolean
+                default: false
+                required: false
+      - name: writing-index
+        label: Writing Index
+        file: src/_data/writingPage.yml
+        fields:
+          - label: Title
+            name: title
+            widget: string
+            required: true
+          - label: Heading
+            name: heading
+            widget: string
+            required: true
+          - label: Description
+            name: description
+            widget: text
+            required: true
+          - label: Subtitle
+            name: subtitle
+            widget: string
+            required: false
+          - label: Page ID
+            name: page_id
+            widget: hidden
+            default: writing
+          - label: Open Graph Type
+            name: og_type
+            widget: hidden
+            default: website
+          - label: Tags Label
+            name: tags_label
+            widget: string
+            required: false
+          - label: Tags
+            name: tags
+            widget: list
+            required: false
+            field:
+              label: Tag
+              name: tag
+              widget: string
+          - label: RSS Feed
+            name: rsslink
+            widget: string
+            required: false
+          - label: Page Sections
+            name: blocks
+            widget: list
+            required: true
+            summary: "{{fields.heading}}"
+            fields:
+              - label: Type
+                name: type
+                widget: hidden
+                default: section
+              - label: Heading
+                name: heading
+                widget: string
+                required: true
+              - label: Content
+                name: content
+                widget: richtext
+                required: false
+              - label: Category
+                name: category
+                widget: string
+                required: false
+              - label: Date
+                name: date
+                widget: string
+                required: false
+                hint: Use YYYY-MM, for example 2026-07.
+              - label: Date Label
+                name: date_label
+                widget: string
+                required: false
+                hint: "For example: July 2026 - Present"
+              - label: Show Writing Collection
+                name: showWriting
+                widget: boolean
+                default: false
+                required: false
+                hint: |
+                  Automatically display entries from the Writing collection beneath this section.
+              - label: Quotation
+                name: quote
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - label: Quotation Text
+                    name: content
+                    widget: text
+                    required: true
+                    hint: |
+                      Separate paragraphs with a blank line.
+                  - label: Attribution
+                    name: attribution
+                    widget: string
+                    required: true
+                  - label: Attribution URL
+                    name: attribution_url
+                    widget: string
+                    required: false
+              - label: Featured Content
+                name: featured
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - label: Title
+                    name: title
+                    widget: string
+                    required: true
+                  - label: Category
+                    name: category
+                    widget: string
+                    required: false
+                  - label: Date
+                    name: date
+                    widget: string
+                    required: false
+                    hint: Use YYYY-MM.
+                  - label: Date Label
+                    name: date_label
+                    widget: string
+                    required: false
+                  - label: URL
+                    name: url
+                    widget: string
+                    required: false
+                  - label: Content
+                    name: content
+                    widget: richtext
+                    required: false
                   - label: Postscript
                     name: postscript
                     widget: richtext
                     required: false
-
-  # Writing
   - name: writing
     label: Writing
     label_singular: Article
@@ -223,19 +368,16 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-
     fields:
       - label: Title
         name: title
         widget: string
-
       - label: Date
         name: date
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: false
         format: YYYY-MM-DD
-
       - label: Last Modified
         name: last_modified_at
         widget: datetime
@@ -243,12 +385,10 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         required: false
-
       - label: Category
         name: category
         widget: string
         required: false
-
       - label: Categories
         name: categories
         widget: list
@@ -257,7 +397,6 @@ collections:
           label: Category
           name: category
           widget: string
-
       - label: Tags
         name: tags
         widget: list
@@ -266,22 +405,17 @@ collections:
           label: Tag
           name: tag
           widget: string
-
       - label: Description
         name: description
         widget: text
         required: false
-
       - label: Excerpt
         name: excerpt
         widget: text
         required: false
-
       - label: Content
         name: body
         widget: richtext
-
-  # Fifty Word Stories
   - name: fifty-words
     label: Fifty Word Stories
     label_singular: Story
@@ -290,20 +424,17 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-
     fields:
       - label: Title
         name: title
         widget: string
         required: true
-
       - label: Date
         name: date
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: false
         format: YYYY-MM-DD
-
       - label: Last Modified
         name: last_modified_at
         widget: datetime
@@ -311,14 +442,12 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         required: false
-
       - label: Word Count
         name: word_count
         widget: number
         value_type: int
         min: 1
         max: 50
-
       - label: Categories
         name: categories
         widget: list
@@ -327,7 +456,6 @@ collections:
           label: Category
           name: category
           widget: string
-
       - label: Tags
         name: tags
         widget: list
@@ -336,12 +464,10 @@ collections:
           label: Tag
           name: tag
           widget: string
-
       - label: Excerpt
         name: excerpt
         widget: text
         required: false
-
       - label: Story
         name: body
         widget: richtext
