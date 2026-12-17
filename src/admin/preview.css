@@ -1,0 +1,32 @@
+body :has(.cms-preview-site),
+.cms-preview-site,
+.cms-preview-chrome,
+.cms-preview-richtext {
+  display: contents;
+}
+
+.cms-preview-site > main,
+.cms-preview-chrome > header,
+.cms-preview-chrome > footer {
+  padding: 0 var(--spacing-xlarge);
+  max-width: 100ch;
+  width: 100%;
+}
+
+.cms-preview-chrome > header,
+.cms-preview-chrome > footer {
+  flex-direction: row;
+  align-items: center;
+  max-width: 100%;
+  background: var(--colour-surface);
+}
+
+.cms-preview-chrome > header {
+  margin-bottom: var(--spacing-large);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.cms-preview-chrome > footer {
+  margin-top: var(--spacing-large);
+  border-top: 1px solid var(--colour-border);
+}

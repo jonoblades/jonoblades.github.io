@@ -1,0 +1,54 @@
+{% for block in pageBlocks %}
+{% if block.type == "section" %}
+{% assign section_classes = "" %}
+{% if block.highlighted %}{% assign section_classes = section_classes | append: " highlighted-items" %}{% endif %}
+{% if block.hide_in_cv %}{% assign section_classes = section_classes | append: " no-cv-mode" %}{% endif %}
+<section{% if section_classes != "" %} class="{{ section_classes | strip }}"{% endif %}>
+  <h2>{{ block.heading }}</h2>
+
+  {% if block.content %}
+  {{ block.content | renderMarkdown }}
+  {% endif %}
+
+  {% if block.skills %}
+  <dl>
+    {% for skill in block.skills %}
+    <dt>{{ skill.label }}</dt>
+    <dd>{{ skill.content }}</dd>
+    {% endfor %}
+  </dl>
+  {% endif %}
+
+  {% for entry in block.entries %}
+  <article>
+    <h3>
+      {% if entry.url %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}
+    </h3>
+
+    {% if entry.date or entry.start_date or entry.end_date %}
+    <div class="item-details">
+      {% if entry.context %}<span class="item-primary">{{ entry.context }}</span>{% endif %}
+      <span class="item-secondary">
+        {% if entry.date %}
+        <time datetime="{{ entry.date }}">{{ entry.date_label }}</time>
+        {% else %}
+        {% if entry.start_date %}<time datetime="{{ entry.start_date }}">{{ entry.start_date_label }}</time>{% endif %}
+        {% if entry.start_date and entry.end_date_label %}<span aria-hidden="true">–</span><span class="visually-hidden">to</span>{% endif %}
+        {% if entry.end_date %}<time datetime="{{ entry.end_date }}">{{ entry.end_date_label }}</time>{% elsif entry.end_date_label %}{{ entry.end_date_label }}{% endif %}
+        {% endif %}
+      </span>
+    </div>
+    {% elsif entry.context %}
+    <p class="item-context">{{ entry.context }}</p>
+    {% endif %}
+
+    {% if entry.content %}
+    {% if entry.hide_content_in_cv %}<div class="no-cv-mode">{% endif %}
+    {{ entry.content | renderMarkdown }}
+    {% if entry.hide_content_in_cv %}</div>{% endif %}
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endfor %}
