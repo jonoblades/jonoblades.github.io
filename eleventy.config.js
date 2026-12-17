@@ -30,6 +30,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
 
   eleventyConfig.addPassthroughCopy("src/admin/config.yml");
+  eleventyConfig.addPassthroughCopy("src/admin/admin.js");
+  eleventyConfig.addPassthroughCopy("src/admin/preview.css");
 
   // Writing collection
   eleventyConfig.addCollection("writing", collectionApi => {
